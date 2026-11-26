@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TasiaAddons.ExperienceService</AssemblyName>
+    <RootNamespace>TasiaAddons.ExperienceService</RootNamespace>
+    <Description>Full Experience service loaded by RobustLoader.</Description>
+    <Nullable>annotations</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../TasiaAddons.RobustLoader/TasiaAddons.RobustLoader.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

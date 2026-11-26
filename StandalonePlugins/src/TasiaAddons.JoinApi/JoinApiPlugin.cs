@@ -56,6 +56,7 @@ using OpenSim.Framework.Servers.HttpServer;         // IHttpServer
 using OpenSim.Server.Base;                          // ServerUtils
 using OpenSim.Server.Handlers.Base;                 // ServiceConnector
 using OpenSim.Services.Interfaces;                  // IUserAccountService etc.
+using TasiaAddons.RobustLoader;
 
 namespace TasiaAddons.JoinApi
 {
@@ -510,6 +511,31 @@ namespace TasiaAddons.JoinApi
             public string password { get; set; }
             public string email { get; set; }
             public string apiKey { get; set; }
+        }
+    }
+
+    /// <summary>
+    /// Loader entry point. The Robust loader instantiates this class and hands
+    /// it the live config and HTTP server; the endpoint behavior is unchanged.
+    /// </summary>
+    public sealed class JoinApiFeature : ITasiaRobustFeature
+    {
+        private JoinApiConnector _connector;
+
+        public string Name => "JoinApi";
+
+        public void Initialize(IConfigSource config, IHttpServer server, string configName)
+        {
+            // The loader's own configName is TasiaRobustLoader; JoinApi settings
+            // always live in [JoinApi] regardless of the host connector name.
+            _connector = new JoinApiConnector(config, server, "JoinApi");
+        }
+
+        public void Stop()
+        {
+            // IServiceConnector has no unload contract in this host generation.
+            // Removing the feature DLL plus a Robust restart removes the handler.
+            _connector = null;
         }
     }
 }

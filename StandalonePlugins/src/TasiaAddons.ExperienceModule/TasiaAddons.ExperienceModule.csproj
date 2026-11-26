@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TasiaAddons.ExperienceModule</AssemblyName>
+    <RootNamespace>TasiaAddons.ExperienceModule</RootNamespace>
+    <Description>Full Experience region module loaded by RegionLoader.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../TasiaAddons.RegionLoader/TasiaAddons.RegionLoader.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TasiaAddons.RegionLoader</AssemblyName>
+    <RootNamespace>TasiaAddons.RegionLoader</RootNamespace>
+    <Description>Region module loader for independently removable Tasia region features.</Description>
+  </PropertyGroup>
+</Project>

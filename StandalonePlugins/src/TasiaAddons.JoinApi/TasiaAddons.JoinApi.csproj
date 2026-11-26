@@ -4,4 +4,10 @@
     <RootNamespace>TasiaAddons.JoinApi</RootNamespace>
     <Description>Standalone /1-join account registration service connector for Robust/GridServer.</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../TasiaAddons.RobustLoader/TasiaAddons.RobustLoader.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
 </Project>

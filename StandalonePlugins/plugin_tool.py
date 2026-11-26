@@ -62,8 +62,12 @@ def plugin_destination(server_bin: Path, manifest: dict) -> Path:
     target = manifest["target"]
     if target == "region-addon":
         return server_bin / "addins" / manifest["name"]
+    if target == "region-feature":
+        return server_bin / "addins" / "TasiaAddons.RegionLoader" / "features" / manifest["name"]
     if target == "grid-extension":
         return server_bin / "extensions" / manifest["name"]
+    if target == "robust-feature":
+        return server_bin / "tasia" / "robust" / "features" / manifest["name"]
     return server_bin
 
 
@@ -152,7 +156,12 @@ def uninstall(args: argparse.Namespace) -> None:
     if patch_config(Path(args.config) if args.config else None, manifest, package, False):
         print(f"CONFIG    removed managed block from {args.config}")
 
-    if manifest["target"] in ("region-addon", "grid-extension") and destination.is_dir():
+    if manifest["target"] in (
+        "region-addon",
+        "region-feature",
+        "grid-extension",
+        "robust-feature",
+    ) and destination.is_dir():
         try:
             destination.rmdir()
             print(f"REMOVED   {destination}")

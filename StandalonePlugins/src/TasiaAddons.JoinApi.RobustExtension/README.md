@@ -1,5 +1,8 @@
 # TasiaAddons.JoinApi.RobustExtension
 
+**Legacy package retained for reference; not included in the all-in-one bundle.**
+Use `TasiaAddons.RobustLoader.zip` with `TasiaAddons.JoinApi.zip` instead.
+
 Optional adapter for a Robust grid that already runs the generic Tasia extension
 host — the `pluginloader.dll:Tasia` style service connector. It loads the same
 `/1-join` connector as `TasiaAddons.JoinApi.zip`, but through `plugin.json` +

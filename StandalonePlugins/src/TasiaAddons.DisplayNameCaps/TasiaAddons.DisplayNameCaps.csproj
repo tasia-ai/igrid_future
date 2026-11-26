@@ -4,4 +4,10 @@
     <RootNamespace>TasiaAddons.DisplayNameCaps</RootNamespace>
     <Description>Standalone SetDisplayName CAPS handler with authorization and rate limiting.</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../TasiaAddons.RegionLoader/TasiaAddons.RegionLoader.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
 </Project>

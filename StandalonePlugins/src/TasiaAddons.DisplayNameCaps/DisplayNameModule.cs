@@ -1,6 +1,5 @@
 ﻿using System.Reflection;
 using log4net;
-using Mono.Addins;
 using Nini.Config;
 using OpenMetaverse;
 using OpenMetaverse.StructuredData;
@@ -10,15 +9,11 @@ using OpenSim.Region.Framework.Scenes;
 using Caps = OpenSim.Framework.Capabilities.Caps;
 using OpenSim.Framework;
 using System.Net;
-
-[assembly: Addin("TasiaAddons.DisplayNameCaps", "1.0.0")]
-[assembly: AddinDescription("Standalone display-name CAPS handler for OpenSimulator")]
-[assembly: AddinDependency("OpenSim.Region.Framework", OpenSim.VersionInfo.VersionNumber)]
+using TasiaAddons.RegionLoader;
 
 namespace TasiaAddons.DisplayNameCaps
 {
-    [Extension(Path = "/OpenSim/RegionModules", NodeName = "RegionModule", Id = "TasiaDisplayNameModule")]
-    public class DisplayNameModule : IDisplayNameModule, INonSharedRegionModule
+    public class DisplayNameModule : IDisplayNameModule, INonSharedRegionModule, ITasiaRegionFeature
     {
         private static readonly ILog m_log = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 

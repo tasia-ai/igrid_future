@@ -37,7 +37,6 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Text;
 using log4net;
-using Mono.Addins;
 using Nini.Config;
 using OpenMetaverse;
 using OpenMetaverse.StructuredData;
@@ -47,16 +46,12 @@ using OpenSim.Framework.Servers;
 using OpenSim.Framework.Servers.HttpServer;
 using OpenSim.Region.Framework.Interfaces;
 using OpenSim.Region.Framework.Scenes;
+using TasiaAddons.RegionLoader;
 using Timer=System.Timers.Timer;
-
-[assembly: Addin("TasiaAddons.RestartModule", "1.0.0")]
-[assembly: AddinDescription("Standalone region restart plugin for OpenSimulator")]
-[assembly: AddinDependency("OpenSim.Region.Framework", OpenSim.VersionInfo.VersionNumber)]
 
 namespace TasiaAddons.RestartModule
 {
-    [Extension(Path = "/OpenSim/RegionModules", NodeName = "RegionModule", Id = "RestartModule")]
-    public class RestartModule : INonSharedRegionModule, IRestartModule
+    public class RestartModule : INonSharedRegionModule, IRestartModule, ITasiaRegionFeature
     {
         private static readonly ILog m_log =
             LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
@@ -150,17 +145,9 @@ namespace TasiaAddons.RestartModule
 
             scene.RegisterModuleInterface<IRestartModule>(this);
 
-            MainConsole.Instance.Commands.AddCommand("Regions",
-                    false, "region restart notice",
-                    "region restart notice <delta seconds>+",
-                    "Schedule a region restart",
-                    "Schedule a region restart after a given number of seconds.  The region is restarted in delta seconds time.",
-                    HandleRegionRestart);
-
-            MainConsole.Instance.Commands.AddCommand("Regions",
-                    false, "region restart abort",
-                    "region restart abort [<message>]",
-                    "Abort a region restart", HandleRegionRestart);
+            // The core restart module's console commands stay registered. The
+            // RegionLoader swaps IRestartModule to this instance, so those
+            // commands drive this implementation without duplicate delegates.
 
             scene.EventManager.OnNewClient += OnNewClient;
             scene.EventManager.OnClientClosed += OnClientClosed;

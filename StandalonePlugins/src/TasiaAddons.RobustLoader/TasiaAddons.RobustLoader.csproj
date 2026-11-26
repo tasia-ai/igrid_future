@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TasiaAddons.RobustLoader</AssemblyName>
+    <RootNamespace>TasiaAddons.RobustLoader</RootNamespace>
+    <Description>Robust service connector loader for independently removable Tasia grid features.</Description>
+  </PropertyGroup>
+</Project>

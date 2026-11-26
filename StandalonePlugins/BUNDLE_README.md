@@ -1,6 +1,6 @@
 # Tasia standalone plugins — all-in-one net8 bundle
 
-This bundle contains every standalone plugin package, the cross-platform
+This bundle contains every current standalone plugin package, the cross-platform
 install/uninstall/verify tool, SHA-256 checksums, and these instructions.
 
 It is built for **OpenSimulator .NET 8** hosts on **Windows and Linux**.
@@ -24,21 +24,21 @@ It is built for **OpenSimulator .NET 8** hosts on **Windows and Linux**.
 README.md                                  this file
 SHA256SUMS.txt                             checksums for packages and tools
 packages/
-  TasiaAddons.RestartModule.zip            region add-in
-  TasiaAddons.DisplayNameCaps.zip          region add-in
-  TasiaAddons.ExperienceBridge.zip         region add-in
-  TasiaAddons.JoinApi.zip                  Robust service connector (direct route)
-  TasiaAddons.JoinApi.RobustExtension.zip  optional Robust extension-loader route
+  TasiaAddons.RegionLoader.zip              region loader host
+  TasiaAddons.RestartModule.zip             region feature
+  TasiaAddons.DisplayNameCaps.zip           region feature
+  TasiaAddons.ExperienceModule.zip          region feature
+  TasiaAddons.RobustLoader.zip              Robust loader host
+  TasiaAddons.JoinApi.zip                   Robust feature
+  TasiaAddons.ExperienceService.zip         Robust feature
 tools/
   plugin_tool.py                           install / uninstall / hash / verify
   install.sh, uninstall.sh, verify-binaries.sh
   install.ps1, uninstall.ps1, verify-binaries.ps1
 ```
 
-Use **one** JoinAPI route only: the direct `TasiaAddons.JoinApi.zip`, or the
-optional `TasiaAddons.JoinApi.RobustExtension.zip` if your grid already runs the
-generic Tasia Robust loader (`pluginloader.dll:Tasia` style). Installing both
-registers `/1-join` twice.
+Install a loader once, then install any number of its features. The feature DLLs
+are private to the loader and are not copied into core add-in folders.
 
 ## Before install
 
@@ -58,26 +58,31 @@ python tools\plugin_tool.py hash `
   --output baseline.json
 ```
 
-## Install
-
-Region server packages — copy into the region server `bin` directory:
+## Install order — region server
 
 ```bash
+# 1. Loader
+python3 tools/plugin_tool.py install --package packages/TasiaAddons.RegionLoader.zip --server-bin /path/to/server/bin --config /path/to/server/bin/OpenSim.ini
+
+# 2. Region features
 python3 tools/plugin_tool.py install --package packages/TasiaAddons.RestartModule.zip --server-bin /path/to/server/bin --config /path/to/server/bin/OpenSim.ini
 python3 tools/plugin_tool.py install --package packages/TasiaAddons.DisplayNameCaps.zip --server-bin /path/to/server/bin --config /path/to/server/bin/OpenSim.ini
-python3 tools/plugin_tool.py install --package packages/TasiaAddons.ExperienceBridge.zip --server-bin /path/to/server/bin --config /path/to/server/bin/OpenSim.ini
+python3 tools/plugin_tool.py install --package packages/TasiaAddons.ExperienceModule.zip --server-bin /path/to/server/bin --config /path/to/server/bin/OpenSim.ini
 ```
 
-Robust, direct JoinAPI route:
+The loader replaces the compiled-in `IRestartModule`, `IDisplayNameModule` and
+`IExperienceModule` registrations through the scene's public interface registry.
+Keep the core console commands; they will call the extracted feature.
+
+## Install order — Robust / grid server
 
 ```bash
+# 1. Loader
+python3 tools/plugin_tool.py install --package packages/TasiaAddons.RobustLoader.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
+
+# 2. Robust features
 python3 tools/plugin_tool.py install --package packages/TasiaAddons.JoinApi.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
-```
-
-Robust, generic Tasia loader route — use **instead of** the line above:
-
-```bash
-python3 tools/plugin_tool.py install --package packages/TasiaAddons.JoinApi.RobustExtension.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
+python3 tools/plugin_tool.py install --package packages/TasiaAddons.ExperienceService.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
 ```
 
 Replace `/path/to/server/bin` and `/path/to/robust/bin` with your real program
@@ -104,36 +109,47 @@ The exact count depends on your server tree. Any missing or changed original
 
 ## Uninstall
 
-Use the same commands with `uninstall`, then restart the server:
+Uninstall features first, then the loader. Use the same commands with
+`uninstall`, then restart the server:
 
 ```bash
+# Region features
 python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.RestartModule.zip --server-bin /path/to/server/bin --config /path/to/server/bin/OpenSim.ini
 python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.DisplayNameCaps.zip --server-bin /path/to/server/bin --config /path/to/server/bin/OpenSim.ini
-python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.ExperienceBridge.zip --server-bin /path/to/server/bin --config /path/to/server/bin/OpenSim.ini
+python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.ExperienceModule.zip --server-bin /path/to/server/bin --config /path/to/server/bin/OpenSim.ini
+
+# Region loader
+python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.RegionLoader.zip --server-bin /path/to/server/bin --config /path/to/server/bin/OpenSim.ini
+
+# Robust features
 python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.JoinApi.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
+python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.ExperienceService.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
+
+# Robust loader
+python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.RobustLoader.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
 ```
 
-For the optional wrapper, uninstall
-`packages/TasiaAddons.JoinApi.RobustExtension.zip` instead of the direct JoinAPI
-package.
-
 Run `verify` again after uninstall. The upstream module/service becomes active
-again and no plugin-owned files remain.
+again when its managed INI block is removed, and no plugin-owned files remain.
 
 ## Notes per package
 
-- `RestartModule`: replaces the upstream restart module through the supported
-  `IRestartModule` interface. Optional local marker file only.
+- `RegionLoader`: self-registers through Mono.Addins. Optional `[TasiaRegionLoader]`
+  block controls `Enabled` and `FeaturePath`.
+- `RestartModule`: replaces `IRestartModule` through RegionLoader. Optional local
+  marker file only. Core `region restart ...` console commands keep working.
 - `DisplayNameCaps`: set `[ClientStack.LindenCaps] Cap_SetDisplayName = ""` and
   `[TasiaDisplayNames] Enabled = true`. The read-side `GetDisplayNames` CAPS
   handler remains core-owned.
-- `ExperienceBridge`: read-only probe with console command
-  `tasia experience status`. Full Experience extraction is not possible without
-  upstream changes; see its package README.
+- `ExperienceModule`: set `[Experience] Enabled = false` and
+  `[TasiaExperience] Enabled = true`. Provides the full Experience CAPS set and
+  the Acquire policy.
+- `RobustLoader`: registers once through `[ServiceList]`. Uses the short class
+  name `RobustLoaderConnector`.
 - `JoinApi`: `POST /1-join`. Set a strong `ApiKey` in `[JoinApi]`.
-- `JoinApi.RobustExtension`: same endpoint through an existing generic Tasia
-  Robust extension host. Requires `Tasia.Extensions.SDK.dll` in the Robust
-  program home.
+- `ExperienceService`: set `[TasiaExperienceService] Enabled = true`. Keep the
+  existing `[ExperienceService]` / `[DatabaseService]` settings unchanged. No
+  database is created or migrated.
 
 Each package contains its own `README.md` and `config-snippet.ini` with exact
 settings and removal steps.

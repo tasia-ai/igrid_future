@@ -29,39 +29,73 @@ TOOL_FILES = [
 ]
 
 PLUGINS = {
-    "TasiaAddons.RestartModule": {
+    "TasiaAddons.RegionLoader": {
         "target": "region-addon",
-        "description": "Region restart scheduling, countdowns and viewer dialogs.",
+        "description": "Region module host that loads independently removable region features.",
+        "addin": None,
+        "config": "config-snippet.ini",
+    },
+    "TasiaAddons.RobustLoader": {
+        "target": "grid-connector",
+        "description": "Robust service connector host that loads independently removable grid features.",
+        "addin": None,
+        "config": "config-snippet.ini",
+    },
+    "TasiaAddons.RestartModule": {
+        "target": "region-feature",
+        "description": "Region restart scheduling, countdowns and viewer dialogs, loaded by RegionLoader.",
+        "addin": None,
+        "config": "config-snippet.ini",
+    },
+    "TasiaAddons.DisplayNameCaps": {
+        "target": "region-feature",
+        "description": "SetDisplayName CAPS handler, loaded by RegionLoader.",
         "addin": None,
         "config": "config-snippet.ini",
     },
     "TasiaAddons.JoinApi": {
-        "target": "grid-connector",
-        "description": "POST /1-join account registration connector for Robust/GridServer.",
+        "target": "robust-feature",
+        "description": "POST /1-join account registration feature, loaded by RobustLoader.",
+        "addin": None,
+        "config": "config-snippet.ini",
+    },
+    "TasiaAddons.ExperienceModule": {
+        "target": "region-feature",
+        "description": "Full Experience CAPS and IExperienceModule feature, loaded by RegionLoader.",
+        "addin": None,
+        "config": "config-snippet.ini",
+    },
+    "TasiaAddons.ExperienceService": {
+        "target": "robust-feature",
+        "description": "Full Experience /experience service feature, loaded by RobustLoader.",
         "addin": None,
         "config": "config-snippet.ini",
     },
     "TasiaAddons.JoinApi.RobustExtension": {
         "target": "grid-extension",
-        "description": "Optional Robust extension-loader wrapper for the /1-join connector.",
+        "description": "Legacy generic Robust extension wrapper for the /1-join connector.",
         "addin": None,
         "config": "config-snippet.ini",
         "pluginJson": "plugin.json",
         "dependencies": ["TasiaAddons.JoinApi.dll"],
-    },
-    "TasiaAddons.DisplayNameCaps": {
-        "target": "region-addon",
-        "description": "Standalone SetDisplayName CAPS handler with authorization and rate limiting.",
-        "addin": None,
-        "config": "config-snippet.ini",
+        "bundleExclude": True,
     },
     "TasiaAddons.ExperienceBridge": {
         "target": "region-addon",
-        "description": "Read-only Experience capability probe and console status command.",
+        "description": "Legacy read-only Experience capability probe.",
         "addin": None,
         "config": "config-snippet.ini",
+        "bundleExclude": True,
     },
 }
+
+
+def bundle_excluded() -> set[str]:
+    return {
+        f"{name}.zip"
+        for name, details in PLUGINS.items()
+        if details.get("bundleExclude")
+    }
 
 
 def sha256(path: Path) -> str:
@@ -200,8 +234,9 @@ def make_bundle() -> Path:
 
     package_dir = bundle_stage / "packages"
     package_dir.mkdir()
+    excluded = bundle_excluded()
     for package in sorted(PACKAGES.glob("*.zip")):
-        if package.name == BUNDLE_NAME:
+        if package.name == BUNDLE_NAME or package.name in excluded:
             continue
         shutil.copy2(package, package_dir / package.name)
         checksum = Path(str(package) + ".sha256")

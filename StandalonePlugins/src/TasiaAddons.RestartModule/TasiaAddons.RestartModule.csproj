@@ -4,4 +4,10 @@
     <RootNamespace>TasiaAddons.RestartModule</RootNamespace>
     <Description>Standalone region restart scheduling, countdown and viewer dialog plugin.</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../TasiaAddons.RegionLoader/TasiaAddons.RegionLoader.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
 </Project>

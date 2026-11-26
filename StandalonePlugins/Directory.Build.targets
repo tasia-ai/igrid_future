@@ -49,6 +49,14 @@
       <HintPath>$(OpenSimBinDir)/OpenSim.Framework.Servers.HttpServer.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="OpenSim.Data">
+      <HintPath>$(OpenSimBinDir)/OpenSim.Data.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Services.Base">
+      <HintPath>$(OpenSimBinDir)/OpenSim.Services.Base.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="OpenSim.Capabilities">
       <HintPath>$(OpenSimBinDir)/OpenSim.Capabilities.dll</HintPath>
       <Private>false</Private>

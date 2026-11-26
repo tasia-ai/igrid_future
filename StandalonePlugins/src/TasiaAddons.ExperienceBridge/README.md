@@ -1,5 +1,9 @@
 # TasiaAddons.ExperienceBridge
 
+**Legacy package retained for reference; not included in the all-in-one bundle.**
+Use `TasiaAddons.ExperienceModule.zip` and `TasiaAddons.ExperienceService.zip`
+with the dedicated loaders for the full Experience feature.
+
 Independently removable, read-only Experience capability probe. It adds the
 console command:
 
