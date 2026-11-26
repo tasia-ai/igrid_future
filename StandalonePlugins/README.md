@@ -2,16 +2,17 @@
 
 ## Status
 
-Implemented and built with .NET SDK 8.x. Seven feature/host ZIP packages are
+Implemented and built with .NET SDK 8.x. Eight feature/host ZIP packages are
 produced in `packages/` and included in the all-in-one bundle:
 
 | Package | Host role | Scope |
 |---|---|---|
 | `TasiaAddons.RegionLoader.zip` | Region add-in (`bin/addins/`) | Mono.Addins host that loads region features and swaps their module interfaces |
 | `TasiaAddons.RestartModule.zip` | Region feature (`.../RegionLoader/features/`) | Restart scheduling, countdown, alerts/dialogs and optional HTTP control API |
-| `TasiaAddons.DisplayNameCaps.zip` | Region feature (`.../RegionLoader/features/`) | `SetDisplayName` CAPS handler, authorization, cooldown and viewer notifications |
+| `TasiaAddons.DisplayNameCaps.zip` | Region feature (`.../RegionLoader/features/`) | `SetDisplayName` / `GetDisplayNames` CAPS backed by the plugin-owned Robust table |
 | `TasiaAddons.ExperienceModule.zip` | Region feature (`.../RegionLoader/features/`) | Full Experience CAPS set, `IExperienceModule`, permissions and Acquire policy |
 | `TasiaAddons.RobustLoader.zip` | Robust connector (`bin/`) | `IServiceConnector` host that loads Robust features |
+| `TasiaAddons.DisplayNameService.zip` | Robust feature (`bin/tasia/robust/features/`) | Plugin-owned display name table and `/tasia-display-names` API |
 | `TasiaAddons.JoinApi.zip` | Robust feature (`bin/tasia/robust/features/`) | `POST /1-join` JSON account registration |
 | `TasiaAddons.ExperienceService.zip` | Robust feature (`bin/tasia/robust/features/`) | `/experience` service using the host's existing data provider |
 
@@ -20,7 +21,7 @@ bundle: `TasiaAddons.JoinApi.RobustExtension.zip` and
 `TasiaAddons.ExperienceBridge.zip`.
 
 For a single download, `packages/TasiaAddons.Bundle.net8.zip` contains all
-seven bundled packages, the install/uninstall/verify tools, checksums, and
+eight bundled packages, the install/uninstall/verify tools, checksums, and
 step-by-step instructions in `README.md` (copied from `BUNDLE_README.md`).
 
 The DLLs are `net8.0` managed assemblies compiled against a clean server's
@@ -66,20 +67,25 @@ qualified class name would not resolve.
 - Installing or uninstalling one plugin never touches another plugin.
 - If a loader requires explicit configuration, the exact settings and removal steps are in the plugin README.
 - No plugin creates, migrates or destructively modifies an upstream database table.
+- A plugin may create its own dedicated table when its own INI section enables it.
 
 ### Data and MySQL
 
-None of the bundled plugins needs its own database:
+Only the display-name feature pair uses plugin-owned persistence:
 
 - Restart uses an optional local marker file.
 - JoinAPI writes only through the host-configured account/authentication/inventory/grid services.
-- DisplayNames uses the existing user-account data and `IUserManagement`.
+- DisplayNames writes only to `TasiaDisplayNames`, owned by
+  `TasiaAddons.DisplayNameService` on Robust. The table contains the user UUID,
+  display name, last-change time and expiry time. No upstream `UserAccounts`
+  row is written.
 - Experience service uses the host's existing `IExperienceData` provider configured in
   `[ExperienceService]` or `[DatabaseService]`.
 
-If a future plugin needs persistent plugin-owned data, it must use a separate
-database configured in that plugin's own INI section. It must not write to
-upstream tables and must not run destructive migrations on them.
+The display-name table uses the connection string in `[TasiaDisplayNameService]`,
+or `[DatabaseService] ConnectionString` as a fallback target. Enabling that
+feature is explicit. Any future plugin-owned data must stay in that plugin's own
+INI section and table, never in an upstream table.
 
 ## Build
 
@@ -106,7 +112,9 @@ pin does not affect these packages.
 
 ## Install and uninstall
 
-Install loaders before features; uninstall features before loaders.
+Install loaders before features; uninstall features before loaders. Install
+`TasiaAddons.DisplayNameService.zip` on Robust before enabling
+`TasiaAddons.DisplayNameCaps.zip` on region servers.
 
 Linux/macOS:
 

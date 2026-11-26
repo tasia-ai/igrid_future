@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TasiaAddons.DisplayNameService</AssemblyName>
+    <RootNamespace>TasiaAddons.DisplayNameService</RootNamespace>
+    <Description>Plugin-owned display name storage for Robust, loaded by RobustLoader.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../TasiaAddons.RobustLoader/TasiaAddons.RobustLoader.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="MySqlConnector">
+      <HintPath>$(OpenSimBinDir)/MySqlConnector.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

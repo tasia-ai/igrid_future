@@ -23,6 +23,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TasiaAddons.ExperienceModul
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TasiaAddons.ExperienceService", "src\TasiaAddons.ExperienceService\TasiaAddons.ExperienceService.csproj", "{CE93A5B4-9635-47B4-BB22-B28A0BE341B3}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TasiaAddons.DisplayNameService", "src\TasiaAddons.DisplayNameService\TasiaAddons.DisplayNameService.csproj", "{175F8999-06FB-4C63-87DC-666D5273AD9A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -68,6 +70,10 @@ Global
 		{CE93A5B4-9635-47B4-BB22-B28A0BE341B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CE93A5B4-9635-47B4-BB22-B28A0BE341B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CE93A5B4-9635-47B4-BB22-B28A0BE341B3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{175F8999-06FB-4C63-87DC-666D5273AD9A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{175F8999-06FB-4C63-87DC-666D5273AD9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{175F8999-06FB-4C63-87DC-666D5273AD9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{175F8999-06FB-4C63-87DC-666D5273AD9A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{505C9B13-4C04-4F1B-94FC-0F9FF1E4DBFD} = {4C92F7B6-0B6E-474C-89D3-44DD5E5E7BB2}
@@ -79,5 +85,6 @@ Global
 		{17B56A8F-137F-414E-ADD1-BC532B91C84B} = {4C92F7B6-0B6E-474C-89D3-44DD5E5E7BB2}
 		{134DBFEC-9E87-49BE-8D5D-B5D310A03290} = {4C92F7B6-0B6E-474C-89D3-44DD5E5E7BB2}
 		{CE93A5B4-9635-47B4-BB22-B28A0BE341B3} = {4C92F7B6-0B6E-474C-89D3-44DD5E5E7BB2}
+		{175F8999-06FB-4C63-87DC-666D5273AD9A} = {4C92F7B6-0B6E-474C-89D3-44DD5E5E7BB2}
 	EndGlobalSection
 EndGlobal

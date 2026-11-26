@@ -49,9 +49,17 @@ PLUGINS = {
     },
     "TasiaAddons.DisplayNameCaps": {
         "target": "region-feature",
-        "description": "SetDisplayName CAPS handler, loaded by RegionLoader.",
+        "description": "SetDisplayName / GetDisplayNames CAPS backed by the plugin-owned Robust display-name table, loaded by RegionLoader.",
         "addin": None,
         "config": "config-snippet.ini",
+    },
+    "TasiaAddons.DisplayNameService": {
+        "target": "robust-feature",
+        "description": "Plugin-owned display name table and /tasia-display-names API, loaded by RobustLoader.",
+        "addin": None,
+        "config": "config-snippet.ini",
+        "extraFiles": ["schema.sql"],
+        "database": True,
     },
     "TasiaAddons.JoinApi": {
         "target": "robust-feature",
@@ -169,6 +177,15 @@ def stage_plugin(name: str, details: dict) -> Path:
         shutil.copy2(config_src, stage / config_name)
         owned_files.append(config_name)
 
+    for extra_name in details.get("extraFiles", []):
+        extra_src = SRC / name / extra_name
+        if not extra_src.is_file():
+            raise SystemExit(f"Missing packaged file: {extra_src}")
+        extra_dst = stage / extra_name
+        extra_dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(extra_src, extra_dst)
+        owned_files.append(extra_name)
+
     readme_src = SRC / name / "README.md"
     if readme_src.is_file():
         shutil.copy2(readme_src, stage / "README.md")
@@ -188,7 +205,11 @@ def stage_plugin(name: str, details: dict) -> Path:
         "dependencies": dependencies,
         "configSnippet": config_name if config_src and config_src.is_file() else None,
         "ownedFiles": owned_files,
-        "note": "No upstream DLL is included. No database is created or migrated.",
+        "note": (
+            "No upstream DLL is included. Creates only its own plugin-owned table; no upstream table is modified."
+            if details.get("database")
+            else "No upstream DLL is included. No database is created or migrated."
+        ),
     }
 
     # Flat host locations must not receive operator documentation or snippets.

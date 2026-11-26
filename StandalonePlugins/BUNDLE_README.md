@@ -14,9 +14,11 @@ It is built for **OpenSimulator .NET 8** hosts on **Windows and Linux**.
   that block.
 - If you omit `--config`, no existing file is touched. Apply the matching
   `config-snippet.ini` from the package manually instead.
-- No plugin creates, migrates, or modifies an upstream database table. None of
-  these plugins needs its own MySQL database. If future plugin-owned storage is
-  added, it must be configured in that plugin's own INI as a separate database.
+- No plugin creates, migrates, or modifies an upstream database table.
+- `TasiaAddons.DisplayNameService` is the only package with persistence. When
+  explicitly enabled in its own `[TasiaDisplayNameService]` INI section, it
+  creates only its own `TasiaDisplayNames` table. It never writes an upstream
+  `UserAccounts` row.
 
 ## Contents
 
@@ -29,6 +31,7 @@ packages/
   TasiaAddons.DisplayNameCaps.zip           region feature
   TasiaAddons.ExperienceModule.zip          region feature
   TasiaAddons.RobustLoader.zip              Robust loader host
+  TasiaAddons.DisplayNameService.zip        Robust feature (plugin-owned display-name table)
   TasiaAddons.JoinApi.zip                   Robust feature
   TasiaAddons.ExperienceService.zip         Robust feature
 tools/
@@ -58,6 +61,21 @@ python tools\plugin_tool.py hash `
   --output baseline.json
 ```
 
+## Install order — Robust / grid server
+
+Install the display-name service before enabling the region display-name feature.
+Set the same strong `ApiKey` on both sides.
+
+```bash
+# 1. Loader
+python3 tools/plugin_tool.py install --package packages/TasiaAddons.RobustLoader.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
+
+# 2. Robust features
+python3 tools/plugin_tool.py install --package packages/TasiaAddons.DisplayNameService.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
+python3 tools/plugin_tool.py install --package packages/TasiaAddons.JoinApi.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
+python3 tools/plugin_tool.py install --package packages/TasiaAddons.ExperienceService.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
+```
+
 ## Install order — region server
 
 ```bash
@@ -74,21 +92,10 @@ The loader replaces the compiled-in `IRestartModule`, `IDisplayNameModule` and
 `IExperienceModule` registrations through the scene's public interface registry.
 Keep the core console commands; they will call the extracted feature.
 
-## Install order — Robust / grid server
-
-```bash
-# 1. Loader
-python3 tools/plugin_tool.py install --package packages/TasiaAddons.RobustLoader.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
-
-# 2. Robust features
-python3 tools/plugin_tool.py install --package packages/TasiaAddons.JoinApi.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
-python3 tools/plugin_tool.py install --package packages/TasiaAddons.ExperienceService.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
-```
-
 Replace `/path/to/server/bin` and `/path/to/robust/bin` with your real program
 home directories. On Windows use `python` and backslash paths.
 
-Then restart the affected server(s).
+Then restart Robust first, then the region server(s).
 
 ## Verify after install
 
@@ -122,6 +129,7 @@ python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.Experience
 python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.RegionLoader.zip --server-bin /path/to/server/bin --config /path/to/server/bin/OpenSim.ini
 
 # Robust features
+python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.DisplayNameService.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
 python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.JoinApi.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
 python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.ExperienceService.zip --server-bin /path/to/robust/bin --config /path/to/robust/bin/Robust.ini
 
@@ -131,6 +139,8 @@ python3 tools/plugin_tool.py uninstall --package packages/TasiaAddons.RobustLoad
 
 Run `verify` again after uninstall. The upstream module/service becomes active
 again when its managed INI block is removed, and no plugin-owned files remain.
+Uninstalling `DisplayNameService` leaves its plugin-owned table and data in
+place; drop it manually only if you no longer want the display-name history.
 
 ## Notes per package
 
@@ -139,8 +149,13 @@ again when its managed INI block is removed, and no plugin-owned files remain.
 - `RestartModule`: replaces `IRestartModule` through RegionLoader. Optional local
   marker file only. Core `region restart ...` console commands keep working.
 - `DisplayNameCaps`: set `[ClientStack.LindenCaps] Cap_SetDisplayName = ""` and
-  `[TasiaDisplayNames] Enabled = true`. The read-side `GetDisplayNames` CAPS
-  handler remains core-owned.
+  `[TasiaDisplayNames] Enabled = true`. Set `ServiceURI` to the Robust endpoint
+  and use the same `ApiKey` as the Robust service. This module also overrides
+  `GetDisplayNames` so viewers read the plugin-owned table.
+- `DisplayNameService`: set `[TasiaDisplayNameService] Enabled = true`, set a
+  strong `ApiKey`, and either set its own `ConnectionString` or leave it empty
+  to use `[DatabaseService] ConnectionString` as the database target. It creates
+  only `TasiaDisplayNames`, with user UUID, display name, update time and expiry.
 - `ExperienceModule`: set `[Experience] Enabled = false` and
   `[TasiaExperience] Enabled = true`. Provides the full Experience CAPS set and
   the Acquire policy.
