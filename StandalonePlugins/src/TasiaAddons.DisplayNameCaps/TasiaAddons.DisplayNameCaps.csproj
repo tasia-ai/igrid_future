@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TasiaAddons.DisplayNameCaps</AssemblyName>
+    <RootNamespace>TasiaAddons.DisplayNameCaps</RootNamespace>
+    <Description>Standalone SetDisplayName CAPS handler with authorization and rate limiting.</Description>
+  </PropertyGroup>
+</Project>

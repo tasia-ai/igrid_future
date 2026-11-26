@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TasiaAddons.JoinApi</AssemblyName>
+    <RootNamespace>TasiaAddons.JoinApi</RootNamespace>
+    <Description>Standalone /1-join account registration service connector for Robust/GridServer.</Description>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,10 @@
+{
+  "name": "TasiaAddons.JoinApi.RobustExtension",
+  "version": "1.0.0",
+  "description": "Robust extension-loader wrapper for the standalone /1-join connector",
+  "author": "Tasia",
+  "target": "Robust",
+  "entryPoint": "TasiaAddons.JoinApi.RobustExtension.JoinApiRobustExtension",
+  "enabled": true,
+  "dependencies": []
+}

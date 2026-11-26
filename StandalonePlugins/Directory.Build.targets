@@ -1,0 +1,77 @@
+<Project>
+  <Target Name="ValidateOpenSimBinDir" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(OpenSimBinDir)/OpenSim.Framework.dll')"
+           Text="OpenSimBinDir does not contain OpenSim.Framework.dll. Set OPENSIM_BIN or -p:OpenSimBinDir=/path/to/clean/server/bin (SDK 8 / net8.0 host)." />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="log4net">
+      <HintPath>$(OpenSimBinDir)/log4net.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Nini">
+      <HintPath>$(OpenSimBinDir)/Nini.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Mono.Addins">
+      <HintPath>$(OpenSimBinDir)/Mono.Addins.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenMetaverse">
+      <HintPath>$(OpenSimBinDir)/OpenMetaverse.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenMetaverseTypes">
+      <HintPath>$(OpenSimBinDir)/OpenMetaverseTypes.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenMetaverse.StructuredData">
+      <HintPath>$(OpenSimBinDir)/OpenMetaverse.StructuredData.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim">
+      <HintPath>$(OpenSimBinDir)/OpenSim.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Framework">
+      <HintPath>$(OpenSimBinDir)/OpenSim.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Framework.Console">
+      <HintPath>$(OpenSimBinDir)/OpenSim.Framework.Console.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Framework.Servers">
+      <HintPath>$(OpenSimBinDir)/OpenSim.Framework.Servers.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Framework.Servers.HttpServer">
+      <HintPath>$(OpenSimBinDir)/OpenSim.Framework.Servers.HttpServer.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Capabilities">
+      <HintPath>$(OpenSimBinDir)/OpenSim.Capabilities.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Region.Framework">
+      <HintPath>$(OpenSimBinDir)/OpenSim.Region.Framework.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Region.CoreModules">
+      <HintPath>$(OpenSimBinDir)/OpenSim.Region.CoreModules.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Services.Interfaces">
+      <HintPath>$(OpenSimBinDir)/OpenSim.Services.Interfaces.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Server.Base">
+      <HintPath>$(OpenSimBinDir)/OpenSim.Server.Base.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="OpenSim.Server.Handlers">
+      <HintPath>$(OpenSimBinDir)/OpenSim.Server.Handlers.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

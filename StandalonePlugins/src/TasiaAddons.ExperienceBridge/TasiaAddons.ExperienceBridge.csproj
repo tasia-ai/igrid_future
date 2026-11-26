@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TasiaAddons.ExperienceBridge</AssemblyName>
+    <RootNamespace>TasiaAddons.ExperienceBridge</RootNamespace>
+    <Description>Standalone read-only Experience capability probe and status console command.</Description>
+  </PropertyGroup>
+</Project>

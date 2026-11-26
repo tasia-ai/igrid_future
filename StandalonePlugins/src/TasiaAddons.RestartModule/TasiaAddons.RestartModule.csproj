@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TasiaAddons.RestartModule</AssemblyName>
+    <RootNamespace>TasiaAddons.RestartModule</RootNamespace>
+    <Description>Standalone region restart scheduling, countdown and viewer dialog plugin.</Description>
+  </PropertyGroup>
+</Project>

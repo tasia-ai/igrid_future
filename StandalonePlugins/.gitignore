@@ -1,0 +1,9 @@
+bin/
+obj/
+artifacts/
+.stage/
+*.user
+
+!packages/
+!packages/*.zip
+!packages/*.zip.sha256

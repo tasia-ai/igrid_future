@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>TasiaAddons.JoinApi.RobustExtension</AssemblyName>
+    <RootNamespace>TasiaAddons.JoinApi.RobustExtension</RootNamespace>
+    <Description>Optional Robust extension-loader wrapper for the standalone JoinAPI connector.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Tasia.Extensions.SDK">
+      <HintPath>$(OpenSimBinDir)/Tasia.Extensions.SDK.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../TasiaAddons.JoinApi/TasiaAddons.JoinApi.csproj" />
+  </ItemGroup>
+</Project>

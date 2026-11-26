@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>Tasia Standalone Plugins</Product>
+    <Company>Tasia Extensions</Company>
+    <OpenSimBinDir Condition="'$(OpenSimBinDir)' == ''">$(OPENSIM_BIN)</OpenSimBinDir>
+    <OpenSimBinDir Condition="'$(OpenSimBinDir)' == ''">$(MSBuildThisFileDirectory)refs/net8.0</OpenSimBinDir>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{4C92F7B6-0B6E-474C-89D3-44DD5E5E7BB2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TasiaAddons.RestartModule", "src\TasiaAddons.RestartModule\TasiaAddons.RestartModule.csproj", "{505C9B13-4C04-4F1B-94FC-0F9FF1E4DBFD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TasiaAddons.JoinApi", "src\TasiaAddons.JoinApi\TasiaAddons.JoinApi.csproj", "{C438DF16-C3C7-4535-BFA5-E04C5DB5241F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TasiaAddons.DisplayNameCaps", "src\TasiaAddons.DisplayNameCaps\TasiaAddons.DisplayNameCaps.csproj", "{28CE97F1-FB3C-4D17-BE80-5C47802B90B2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TasiaAddons.ExperienceBridge", "src\TasiaAddons.ExperienceBridge\TasiaAddons.ExperienceBridge.csproj", "{7978093C-77E9-42B9-833F-7286159100A9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TasiaAddons.JoinApi.RobustExtension", "src\TasiaAddons.JoinApi.RobustExtension\TasiaAddons.JoinApi.RobustExtension.csproj", "{00176C2E-5F30-4864-965E-947B846C708B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{505C9B13-4C04-4F1B-94FC-0F9FF1E4DBFD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{505C9B13-4C04-4F1B-94FC-0F9FF1E4DBFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{505C9B13-4C04-4F1B-94FC-0F9FF1E4DBFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{505C9B13-4C04-4F1B-94FC-0F9FF1E4DBFD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C438DF16-C3C7-4535-BFA5-E04C5DB5241F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C438DF16-C3C7-4535-BFA5-E04C5DB5241F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C438DF16-C3C7-4535-BFA5-E04C5DB5241F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C438DF16-C3C7-4535-BFA5-E04C5DB5241F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{28CE97F1-FB3C-4D17-BE80-5C47802B90B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{28CE97F1-FB3C-4D17-BE80-5C47802B90B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{28CE97F1-FB3C-4D17-BE80-5C47802B90B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{28CE97F1-FB3C-4D17-BE80-5C47802B90B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7978093C-77E9-42B9-833F-7286159100A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7978093C-77E9-42B9-833F-7286159100A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7978093C-77E9-42B9-833F-7286159100A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7978093C-77E9-42B9-833F-7286159100A9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00176C2E-5F30-4864-965E-947B846C708B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00176C2E-5F30-4864-965E-947B846C708B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00176C2E-5F30-4864-965E-947B846C708B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00176C2E-5F30-4864-965E-947B846C708B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{505C9B13-4C04-4F1B-94FC-0F9FF1E4DBFD} = {4C92F7B6-0B6E-474C-89D3-44DD5E5E7BB2}
+		{C438DF16-C3C7-4535-BFA5-E04C5DB5241F} = {4C92F7B6-0B6E-474C-89D3-44DD5E5E7BB2}
+		{28CE97F1-FB3C-4D17-BE80-5C47802B90B2} = {4C92F7B6-0B6E-474C-89D3-44DD5E5E7BB2}
+		{7978093C-77E9-42B9-833F-7286159100A9} = {4C92F7B6-0B6E-474C-89D3-44DD5E5E7BB2}
+		{00176C2E-5F30-4864-965E-947B846C708B} = {4C92F7B6-0B6E-474C-89D3-44DD5E5E7BB2}
+	EndGlobalSection
+EndGlobal
