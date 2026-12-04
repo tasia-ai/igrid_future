@@ -584,7 +584,7 @@ namespace OpenSim.Region.OptionalModules.AI
         /// </summary>
         [ScriptInvocation]
         public int osTeleportSmartNPCRegion(
-            UUID hostID, UUID scriptID, UUID npcKey, string regionName, Vector3 position, Vector3 lookAt)
+            UUID hostID, UUID scriptID, UUID npcKey, string regionName, float x, float y, float z)
         {
             if (!m_enabled || m_npcModule == null || !m_npcList.ContainsKey(npcKey) ||
                 string.IsNullOrWhiteSpace(regionName))
@@ -598,8 +598,7 @@ namespace OpenSim.Region.OptionalModules.AI
                 !TryGetNpcPresence(npcKey, out Scene npcScene, out ScenePresence npcPresence))
                 return 0;
 
-            if (!float.IsFinite(position.X) || !float.IsFinite(position.Y) || !float.IsFinite(position.Z) ||
-                !float.IsFinite(lookAt.X) || !float.IsFinite(lookAt.Y) || !float.IsFinite(lookAt.Z))
+            if (!float.IsFinite(x) || !float.IsFinite(y) || !float.IsFinite(z))
                 return 0;
 
             OpenSim.Services.Interfaces.GridRegion destination = hostData.Scene.GridService.GetRegionByName(
@@ -608,9 +607,8 @@ namespace OpenSim.Region.OptionalModules.AI
             if (destination == null || transfer == null)
                 return 0;
 
-            if (Math.Abs(lookAt.X) < 0.01f && Math.Abs(lookAt.Y) < 0.01f)
-                lookAt = new Vector3(1f, 0f, 0f);
-
+            Vector3 position = new(x, y, z);
+            Vector3 lookAt = new(1f, 0f, 0f);
             transfer.Teleport(npcPresence, destination.RegionHandle, position, lookAt,
                 (uint)Constants.TeleportFlags.ViaLocation);
             return 1;
