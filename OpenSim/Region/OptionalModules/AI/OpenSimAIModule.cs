@@ -1105,10 +1105,12 @@ namespace OpenSim.Region.OptionalModules.AI
             npc.profileAbout = profile.AboutText;
             npc.profileImage = profile.ProfileImage;
             npc.Born = profile.BornOn;
-            if (npc is INPCProfileMembership profileMembership)
-                profileMembership.ProfileMembership = string.IsNullOrWhiteSpace(profile.UserTitle)
+            PropertyInfo membershipProperty = npc.GetType().GetProperty(
+                "ProfileMembership", BindingFlags.Instance | BindingFlags.Public);
+            if (membershipProperty?.CanWrite == true)
+                membershipProperty.SetValue(npc, string.IsNullOrWhiteSpace(profile.UserTitle)
                     ? "Non Player Character (NPC)"
-                    : profile.UserTitle;
+                    : profile.UserTitle);
             presence.SendAvatarDataToAllAgents();
         }
 
